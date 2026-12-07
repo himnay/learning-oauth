@@ -1,6 +1,7 @@
 # <span style="color:hsl(55,80%,50%)">learning-oauth — OAuth 2.0 + PKCE with Keycloak, Spring Boot and Node</span>
 
-## <span style="color:hsl(141,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(141,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🎯 [Overview](#overview)
 2. 🗂️ [Project layout](#project-layout)
@@ -25,7 +26,7 @@
 14. 📖 [References](#references)
 
 <a id="overview"></a>
-## <span style="color:hsl(278,80%,58%)">1. 🎯 Overview</span>
+## <span style="color:hsl(278,80%,58%)">1. 🎯 <a name="h-01-overview"><img src="images/icons/heading/README/01-overview.svg" height="36" align="middle" alt="Overview"></a></span>
 
 A hands-on project for learning **OAuth 2.0 Authorization Code flow with PKCE**, **OpenID Connect** and **JWT-protected REST APIs**.
 
@@ -42,7 +43,7 @@ The OAuth client flow is written by hand (no OIDC client library) so every step 
 ---
 
 <a id="project-layout"></a>
-## <span style="color:hsl(193,80%,58%)">2. 🗂️ Project layout</span>
+## <span style="color:hsl(193,80%,58%)">2. 🗂️ <a name="h-02-project-layout"><img src="images/icons/heading/README/02-project-layout.svg" height="36" align="middle" alt="Project layout"></a></span>
 
 ```
 learning-oauth/
@@ -73,7 +74,7 @@ learning-oauth/
 ```
 
 <a id="prerequisites"></a>
-## <span style="color:hsl(331,80%,58%)">3. 📋 Prerequisites</span>
+## <span style="color:hsl(331,80%,58%)">3. 📋 <a name="h-03-prerequisites"><img src="images/icons/heading/README/03-prerequisites.svg" height="36" align="middle" alt="Prerequisites"></a></span>
 
 | Tool | Version | Check |
 |---|---|---|
@@ -87,7 +88,7 @@ Maven is **not** required: the repo root ships the Maven wrapper (`./mvnw`). The
 Free ports: **8080** (Keycloak), **8081** (oauth-keycloak), **4000** (oauth-ui).
 
 <a id="quick-start"></a>
-## <span style="color:hsl(56,80%,50%)">4. 🚀 Quick start</span>
+## <span style="color:hsl(56,80%,50%)">4. 🚀 <a name="h-04-quick-start"><img src="images/icons/heading/README/04-quick-start.svg" height="36" align="middle" alt="Quick start"></a></span>
 
 Use three terminals, started in this order.
 
@@ -127,7 +128,7 @@ Run the API tests (no Keycloak needed):
 ---
 
 <a id="architecture-and-full-flow"></a>
-## <span style="color:hsl(0,80%,58%)">5. 🏗️ Architecture and full flow</span>
+## <span style="color:hsl(0,80%,58%)">5. 🏗️ <a name="h-05-architecture-and-full-flow"><img src="images/icons/heading/README/05-architecture-and-full-flow.svg" height="36" align="middle" alt="Architecture and full flow"></a></span>
 
 ```
                     ┌──────────────────────── front channel (browser redirects) ───────────────────────┐
@@ -171,7 +172,7 @@ The tokens live only in the Node server's session (the **backend-for-frontend** 
 ---
 
 <a id="module-1-oauth-keycloak-oauth-keycloak"></a>
-## <span style="color:hsl(200,80%,58%)">6. 🛡️ Module 1: oauth-keycloak (`oauth-keycloak/`)</span>
+## <span style="color:hsl(200,80%,58%)">6. 🛡️ <a name="h-06-module-1-oauth-keycloak-oauth-keycloak"><img src="images/icons/heading/README/06-module-1-oauth-keycloak-oauth-keycloak.svg" height="36" align="middle" alt="Module 1: oauth-keycloak (oauth-keycloak/)"></a></span>
 
 <a id="keycloak-oauth-keycloakkeycloak"></a>
 ### <span style="color:hsl(20,80%,58%)">6.1 Keycloak (`oauth-keycloak/keycloak/`)</span>
@@ -308,7 +309,7 @@ The converter maps those to `ROLE_api-user`, `ROLE_offline_access` and so on, so
 ---
 
 <a id="module-2-oauth-ui-oauth-ui"></a>
-## <span style="color:hsl(141,80%,58%)">7. 🟢 Module 2: oauth-ui (`oauth-ui/`)</span>
+## <span style="color:hsl(141,80%,58%)">7. 🟢 <a name="h-07-module-2-oauth-ui-oauth-ui"><img src="images/icons/heading/README/07-module-2-oauth-ui-oauth-ui.svg" height="36" align="middle" alt="Module 2: oauth-ui (oauth-ui/)"></a></span>
 
 An Express server that serves the single page and acts as the OAuth client.
 
@@ -336,7 +337,7 @@ What's in [`server.js`](oauth-ui/server.js):
 ---
 
 <a id="how-pkce-works"></a>
-## <span style="color:hsl(30,80%,58%)">8. 🔐 How PKCE works</span>
+## <span style="color:hsl(30,80%,58%)">8. 🔐 <a name="h-08-how-pkce-works"><img src="images/icons/heading/README/08-how-pkce-works.svg" height="36" align="middle" alt="How PKCE works"></a></span>
 
 | Parameter | Where | Purpose |
 |---|---|---|
@@ -353,7 +354,7 @@ At the token endpoint Keycloak computes `BASE64URL(SHA256(code_verifier))` and c
 ---
 
 <a id="endpoints"></a>
-## <span style="color:hsl(170,80%,58%)">9. 🔌 Endpoints</span>
+## <span style="color:hsl(170,80%,58%)">9. 🔌 <a name="h-09-endpoints"><img src="images/icons/heading/README/09-endpoints.svg" height="36" align="middle" alt="Endpoints"></a></span>
 
 <a id="oauth-ui-httplocalhost4000"></a>
 ### <span style="color:hsl(20,80%,58%)">9.1 oauth-ui (http://localhost:4000)</span>
@@ -379,7 +380,7 @@ At the token endpoint Keycloak computes `BASE64URL(SHA256(code_verifier))` and c
 ---
 
 <a id="configuration"></a>
-## <span style="color:hsl(300,80%,58%)">10. ⚙️ Configuration</span>
+## <span style="color:hsl(300,80%,58%)">10. ⚙️ <a name="h-10-configuration"><img src="images/icons/heading/README/10-configuration.svg" height="36" align="middle" alt="Configuration"></a></span>
 
 <a id="oauth-ui"></a>
 ### <span style="color:hsl(20,80%,58%)">10.1 oauth-ui</span>
@@ -413,7 +414,7 @@ Example: `PORT=9090 ./mvnw -pl oauth-keycloak spring-boot:run` (then set `API_UR
 ---
 
 <a id="experiments-to-try"></a>
-## <span style="color:hsl(120,80%,58%)">11. 🧪 Experiments to try</span>
+## <span style="color:hsl(120,80%,58%)">11. 🧪 <a name="h-11-experiments-to-try"><img src="images/icons/heading/README/11-experiments-to-try.svg" height="36" align="middle" alt="Experiments to try"></a></span>
 
 1. **401 vs 403.** Log in as `demo` (200), log out, log in as `noaccess` (403 `insufficient_scope`). Authentication and authorization are different things.
 2. **Call the API with curl.**
@@ -442,7 +443,7 @@ Example: `PORT=9090 ./mvnw -pl oauth-keycloak spring-boot:run` (then set `API_UR
 ---
 
 <a id="troubleshooting"></a>
-## <span style="color:hsl(20,80%,58%)">12. 🩺 Troubleshooting</span>
+## <span style="color:hsl(20,80%,58%)">12. 🩺 <a name="h-12-troubleshooting"><img src="images/icons/heading/README/12-troubleshooting.svg" height="36" align="middle" alt="Troubleshooting"></a></span>
 
 | Symptom | Cause / fix |
 |---|---|
@@ -465,7 +466,7 @@ Example: `PORT=9090 ./mvnw -pl oauth-keycloak spring-boot:run` (then set `API_UR
 ---
 
 <a id="going-to-production"></a>
-## <span style="color:hsl(340,80%,58%)">13. 🏭 Going to production</span>
+## <span style="color:hsl(340,80%,58%)">13. 🏭 <a name="h-13-going-to-production"><img src="images/icons/heading/README/13-going-to-production.svg" height="36" align="middle" alt="Going to production"></a></span>
 
 - **Keycloak:** `start` (not `start-dev`), PostgreSQL, HTTPS, `KC_HOSTNAME`, strong admin password.
 - **oauth-ui:** HTTPS + `cookie.secure: true`, persistent session store (Redis/DB), strong `SESSION_SECRET`, don't expose PKCE values or claims to the page, consider [`openid-client`](https://github.com/panva/openid-client). Optionally make the client confidential (client secret) and keep PKCE.
@@ -474,7 +475,7 @@ Example: `PORT=9090 ./mvnw -pl oauth-keycloak spring-boot:run` (then set `API_UR
 ---
 
 <a id="references"></a>
-## <span style="color:hsl(45,80%,50%)">14. 📖 References</span>
+## <span style="color:hsl(45,80%,50%)">14. 📖 <a name="h-14-references"><img src="images/icons/heading/README/14-references.svg" height="36" align="middle" alt="References"></a></span>
 
 - RFC 6749 – OAuth 2.0: https://datatracker.ietf.org/doc/html/rfc6749
 - RFC 6750 – Bearer Token Usage: https://datatracker.ietf.org/doc/html/rfc6750

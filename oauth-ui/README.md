@@ -1,6 +1,7 @@
 # <span style="color:hsl(55,80%,50%)">oauth-ui — OAuth 2.0 Authorization Code + PKCE client</span>
 
-## <span style="color:hsl(141,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(141,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🎯 [Overview](#overview)
 2. 📋 [Prerequisites](#prerequisites)
@@ -18,7 +19,7 @@
 9. 🩺 [Troubleshooting](#troubleshooting)
 
 <a id="overview"></a>
-## <span style="color:hsl(278,80%,58%)">1. 🎯 Overview</span>
+## <span style="color:hsl(278,80%,58%)">1. 🎯 <a name="h-01-overview"><img src="images/icons/heading/README/01-overview.svg" height="36" align="middle" alt="Overview"></a></span>
 
 `oauth-ui` is the **OAuth client** of this project. It is an Express server (backend-for-frontend)
 plus one static page (`public/index.html`). It:
@@ -48,7 +49,7 @@ flowchart LR
 | `.env.example` | All settings with their defaults; copy to `.env` to override |
 
 <a id="prerequisites"></a>
-## <span style="color:hsl(193,80%,58%)">2. 📋 Prerequisites</span>
+## <span style="color:hsl(193,80%,58%)">2. 📋 <a name="h-02-prerequisites"><img src="images/icons/heading/README/02-prerequisites.svg" height="36" align="middle" alt="Prerequisites"></a></span>
 
 | Tool | Version | Check |
 |---|---|---|
@@ -61,7 +62,7 @@ flowchart LR
 Free ports: **4000** (oauth-ui), **8080** (Keycloak), **8081** (oauth-keycloak).
 
 <a id="start-everything"></a>
-## <span style="color:hsl(331,80%,58%)">3. 🚀 Start everything</span>
+## <span style="color:hsl(331,80%,58%)">3. 🚀 <a name="h-03-start-everything"><img src="images/icons/heading/README/03-start-everything.svg" height="36" align="middle" alt="Start everything"></a></span>
 
 oauth-ui needs Keycloak to log in and oauth-keycloak to call. Start them in this order, each in its own terminal.
 All commands run from the **repo root** (`learning-oauth/`) unless a `cd` is shown.
@@ -132,7 +133,7 @@ the PKCE values used, token metadata, the verified ID token claims and the decod
 Sessions are kept in memory, so restarting oauth-ui logs everyone out.
 
 <a id="npm-scripts"></a>
-## <span style="color:hsl(56,80%,50%)">4. 📜 npm scripts</span>
+## <span style="color:hsl(56,80%,50%)">4. 📜 <a name="h-04-npm-scripts"><img src="images/icons/heading/README/04-npm-scripts.svg" height="36" align="middle" alt="npm scripts"></a></span>
 
 | Command | Runs | Use |
 |---|---|---|
@@ -140,7 +141,7 @@ Sessions are kept in memory, so restarting oauth-ui logs everyone out.
 | `npm run dev` | `node --env-file-if-exists=.env --watch server.js` | Same, restarts on file changes |
 
 <a id="configuration"></a>
-## <span style="color:hsl(0,80%,58%)">5. ⚙️ Configuration</span>
+## <span style="color:hsl(0,80%,58%)">5. ⚙️ <a name="h-05-configuration"><img src="images/icons/heading/README/05-configuration.svg" height="36" align="middle" alt="Configuration"></a></span>
 
 Works with no configuration. To override, copy the example file and edit it:
 
@@ -166,7 +167,7 @@ e.g. `PORT=5000 APP_BASE_URL=http://localhost:5000 npm start`.
 > then recreate Keycloak (`docker compose down && docker compose up -d`).
 
 <a id="endpoints"></a>
-## <span style="color:hsl(200,80%,58%)">6. 🔌 Endpoints</span>
+## <span style="color:hsl(200,80%,58%)">6. 🔌 <a name="h-06-endpoints"><img src="images/icons/heading/README/06-endpoints.svg" height="36" align="middle" alt="Endpoints"></a></span>
 
 | Method | Path | Description |
 |---|---|---|
@@ -178,7 +179,7 @@ e.g. `PORT=5000 APP_BASE_URL=http://localhost:5000 npm start`.
 | GET | `/logout` | Destroys the session and redirects to Keycloak's `end_session_endpoint` |
 
 <a id="login-flow"></a>
-## <span style="color:hsl(141,80%,58%)">7. 🔐 What happens on login, step by step</span>
+## <span style="color:hsl(141,80%,58%)">7. 🔐 <a name="h-07-what-happens-on-login-step-by-step"><img src="images/icons/heading/README/07-what-happens-on-login-step-by-step.svg" height="36" align="middle" alt="What happens on login, step by step"></a></span>
 
 ```mermaid
 sequenceDiagram
@@ -211,7 +212,7 @@ sequenceDiagram
 7. **`/logout`.** Destroys the session and redirects to Keycloak's logout with `id_token_hint`, which ends the SSO session and returns to `/`.
 
 <a id="command-line-checks"></a>
-## <span style="color:hsl(30,80%,55%)">8. ✅ Check it from the command line</span>
+## <span style="color:hsl(30,80%,55%)">8. ✅ <a name="h-08-check-it-from-the-command-line"><img src="images/icons/heading/README/08-check-it-from-the-command-line.svg" height="36" align="middle" alt="Check it from the command line"></a></span>
 
 ```bash
 curl -s http://localhost:4000/api/me            # {"authenticated":false} before login
@@ -220,7 +221,7 @@ curl -s http://localhost:4000/api/greeting      # {"error":"not logged in"} (401
 ```
 
 <a id="troubleshooting"></a>
-## <span style="color:hsl(170,75%,48%)">9. 🩺 Troubleshooting</span>
+## <span style="color:hsl(170,75%,48%)">9. 🩺 <a name="h-09-troubleshooting"><img src="images/icons/heading/README/09-troubleshooting.svg" height="36" align="middle" alt="Troubleshooting"></a></span>
 
 | Symptom | Cause / fix |
 |---|---|
