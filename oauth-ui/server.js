@@ -42,6 +42,11 @@ const createCodeVerifier = () => randomString(32);
 const createCodeChallenge = (verifier) =>
   base64url(crypto.createHash('sha256').update(verifier).digest());
 
+// Error texts can come from the URL or from Keycloak, so never put them into a page unescaped.
+const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+const loginFailed = (res, message) =>
+  res.status(400).send(`<pre>${escapeHtml(message)}</pre><a href="/">Start again</a>`);
+
 const app = express();
 app.use(
   session({
@@ -90,9 +95,10 @@ app.get('/callback', async (req, res, next) => {
     const { code, state, error, error_description } = req.query;
     const pending = req.session.oauth;
 
-    if (error) return res.status(400).send(`Keycloak returned an error: ${error} - ${error_description ?? ''}`);
-    if (!pending) return res.status(400).send('No login in progress. <a href="/">Start again</a>');
-    if (state !== pending.state) return res.status(400).send('State mismatch - possible CSRF. <a href="/">Start again</a>');
+    if (!pending) return loginFailed(res, 'No login in progress.');
+    if (state !== pending.state) return loginFailed(res, 'State mismatch - possible CSRF.');
+    delete req.session.oauth; // each login attempt gets one callback
+    if (error) return loginFailed(res, `Keycloak returned an error: ${error} - ${error_description ?? ''}`);
 
     const { token_endpoint } = await getDiscovery();
     const tokenRes = await fetch(token_endpoint, {
@@ -107,18 +113,16 @@ app.get('/callback', async (req, res, next) => {
       }),
     });
     const tokens = await tokenRes.json();
-    if (!tokenRes.ok) {
-      return res.status(400).send(`Token exchange failed: <pre>${JSON.stringify(tokens, null, 2)}</pre>`);
-    }
+    if (!tokenRes.ok) return loginFailed(res, `Token exchange failed: ${JSON.stringify(tokens, null, 2)}`);
 
     // Step 3: verify the ID token signature and claims before trusting it.
     const { payload: idClaims } = await jwtVerify(tokens.id_token, jwks, {
       issuer,
       audience: config.clientId,
     });
-    if (idClaims.nonce !== pending.nonce) return res.status(400).send('Nonce mismatch');
+    if (idClaims.nonce !== pending.nonce) return loginFailed(res, 'Nonce mismatch');
 
-    delete req.session.oauth;
+    // A new session ID, so that an ID planted before the login is worthless after it.
     req.session.regenerate((err) => {
       if (err) return next(err);
       req.session.tokens = tokens;
@@ -215,7 +219,7 @@ app.get('/logout', async (req, res, next) => {
 
 app.use((err, req, res, _next) => {
   console.error(err);
-  res.status(500).send(`<pre>${err.message}</pre><a href="/">Back</a>`);
+  res.status(500).send(`<pre>${escapeHtml(err.message)}</pre><a href="/">Back</a>`);
 });
 
 app.listen(config.port, () => {

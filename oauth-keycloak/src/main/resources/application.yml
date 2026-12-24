@@ -24,7 +24,7 @@ management:
       access: read-only
   info:
     git:
-      mode: full
+      mode: simple   # branch, commit and time; "full" would publish the committer's name and email
     build:
       enabled: true
     env:
