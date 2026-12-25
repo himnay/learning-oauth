@@ -32,14 +32,7 @@ The user should be able to use the API without giving the web app a password. So
 sides trust, Keycloak, checks the password and hands out a signed **access token**. The app shows this
 token to the API.
 
-```mermaid
-flowchart LR
-    B["Browser"] -- "session cookie" --> N["oauth-ui<br/>:4000"]
-    B -- "password" --> K["Keycloak<br/>:8080"]
-    N -- "code for tokens" --> K
-    N -- "access token" --> A["oauth-keycloak<br/>:8081"]
-    A -- "fetches public keys" --> K
-```
+<img src="images/diagrams/readme-01-who-takes-part.jpg" width="1000" alt="Who takes part">
 
 | Part | Role in OAuth | Built with |
 |---|---|---|
@@ -57,24 +50,7 @@ a short-lived **code**. The app then exchanges this code for tokens in a direct 
 doesn't see. The detour is there because everything in a browser redirect ends up in the history and in
 logs. A code found there should be worthless.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant N as oauth-ui
-    participant K as Keycloak
-    B->>N: GET /login
-    Note over N: creates verifier, state and nonce,<br/>keeps them in the session
-    N-->>B: go to Keycloak, with SHA-256(verifier), state, nonce
-    B->>K: log in
-    K-->>B: go to /callback, with code and state
-    B->>N: GET /callback
-    Note over N: is it the state I created?
-    N->>K: code and verifier
-    Note over K: does the verifier match its hash?
-    K-->>N: access token, ID token, refresh token
-    Note over N: is the ID token genuine and for this login?
-    N-->>B: logged in, new session cookie
-```
+<img src="images/diagrams/readme-02-how-the-login-works.jpg" width="1000" alt="How the login works">
 
 <a id="how-pkce-works"></a>
 ### <span style="color:hsl(20,80%,58%)">2.1 What each random value protects</span>
@@ -111,27 +87,7 @@ a session cookie in the browser before the login, that cookie is worth nothing a
 
 After the login the page asks for a greeting. `oauth-ui` adds the access token and passes the request on.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant N as oauth-ui
-    participant K as Keycloak
-    participant A as oauth-keycloak
-    B->>N: GET /api/greeting, with session cookie
-    opt access token expires within 10 seconds
-        N->>K: refresh token
-        K-->>N: new access token
-    end
-    N->>A: GET /api/greeting, with access token
-    alt token missing or not valid
-        A-->>N: 401
-    else valid, but without role api-user
-        A-->>N: 403
-    else valid, with the role
-        A-->>N: 200 and the greeting
-    end
-    N-->>B: status and body
-```
+<img src="images/diagrams/readme-03-how-the-api-decides.jpg" width="1000" alt="How the API decides">
 
 The API keeps no session and never asks Keycloak about a single token. It downloads Keycloak's public
 keys when the first token arrives, caches them, and checks every token by itself. That's why it can start

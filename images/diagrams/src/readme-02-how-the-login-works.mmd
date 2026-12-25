@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant B as Browser
+    participant N as oauth-ui
+    participant K as Keycloak
+    B->>N: GET /login
+    Note over N: creates verifier, state and nonce,<br/>keeps them in the session
+    N-->>B: go to Keycloak, with SHA-256(verifier), state, nonce
+    B->>K: log in
+    K-->>B: go to /callback, with code and state
+    B->>N: GET /callback
+    Note over N: is it the state I created?
+    N->>K: code and verifier
+    Note over K: does the verifier match its hash?
+    K-->>N: access token, ID token, refresh token
+    Note over N: is the ID token genuine and for this login?
+    N-->>B: logged in, new session cookie

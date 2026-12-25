@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant B as Browser
+    participant N as oauth-ui
+    participant K as Keycloak
+    participant A as oauth-keycloak
+    B->>N: GET /api/greeting, with session cookie
+    opt access token expires within 10 seconds
+        N->>K: refresh token
+        K-->>N: new access token
+    end
+    N->>A: GET /api/greeting, with access token
+    alt token missing or not valid
+        A-->>N: 401
+    else valid, but without role api-user
+        A-->>N: 403
+    else valid, with the role
+        A-->>N: 200 and the greeting
+    end
+    N-->>B: status and body
