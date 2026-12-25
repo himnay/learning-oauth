@@ -1,6 +1,6 @@
 flowchart LR
-    B["Browser"] -- "session cookie" --> N["oauth-ui<br/>:4000"]
-    B -- "password" --> K["Keycloak<br/>:8080"]
-    N -- "code for tokens" --> K
-    N -- "access token" --> A["oauth-keycloak<br/>:8081"]
-    A -- "fetches public keys" --> K
+    B["Browser"] -->|"1. session cookie"| N["oauth-ui<br/>:4000"]
+    B -->|"2. password"| K["Keycloak<br/>:8080"]
+    N -->|"3. code for tokens"| K
+    N -->|"4. access token"| A["oauth-keycloak<br/>:8081"]
+    A -->|"5. fetches public keys"| K
