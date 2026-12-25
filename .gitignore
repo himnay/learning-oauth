@@ -2,3 +2,7 @@ node_modules/
 .env
 .idea/
 target/
+
+# logs of the applications, and the accepted Splunk terms
+**/logs/*
+!/logs/.gitkeep
