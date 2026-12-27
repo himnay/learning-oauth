@@ -34,11 +34,18 @@ token to the API.
 
 <img src="images/diagrams/readme-01-who-takes-part.jpg" width="1000" alt="Who takes part">
 
+<img src="images/tables/README/who-takes-part.webp" width="700" alt="Table: Who takes part (Keycloak, oauth-ui, oauth-keycloak)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Who takes part -->
 | Part | Role in OAuth | Built with |
 |---|---|---|
 | Keycloak | **Authorization server**: logs users in and issues tokens | Docker image, configured by a file |
 | [`oauth-ui`](oauth-ui/README.md) | **Client**: wants to call the API for the user | Node.js, Express |
 | `oauth-keycloak` | **Resource server**: the API, accepts only valid tokens | Spring Boot 4.1, Spring Security 7 (as of 2026) |
+
+</details>
 
 ---
 
@@ -57,11 +64,18 @@ logs. A code found there should be worthless.
 
 `/login` creates three random values. Each one stops a different attack:
 
+<img src="images/tables/README/login-creates-three-random-values-each-one-stops-a.webp" width="700" alt="Table: /login creates three random values. Each one stops a different attack (code_verifier, state, nonce)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: /login creates three random values. Each one stops a different attack -->
 | Value | Where it travels | The attack it stops |
 |---|---|---|
 | `code_verifier` | stays in the session until the direct call to Keycloak | Somebody steals the code and exchanges it. Without the verifier Keycloak refuses |
 | `state` | to Keycloak and back through the browser | Somebody sends you a link that ends *their* login in *your* browser. The value won't match your session |
 | `nonce` | to Keycloak, and back inside the ID token | Somebody reuses an ID token from another login |
+
+</details>
 
 **PKCE** is the first row. The browser carries only the `code_challenge`, which is
 `BASE64URL(SHA256(code_verifier))`. Nobody can compute the verifier back from it. When the app sends the
@@ -104,12 +118,19 @@ spring.security.oauth2.resourceserver.jwt:
   audiences: oauth-keycloak
 ```
 
+<img src="images/tables/README/four-checks-on-the-token.webp" width="700" alt="Table: Four checks on the token (Signature, Expiry (exp), Issuer (iss), Audience (aud))">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Four checks on the token -->
 | Check | It refuses a token that |
 |---|---|
 | Signature | wasn't signed by Keycloak, or was changed afterwards |
 | Expiry (`exp`) | is too old. 60 seconds of clock difference are allowed |
 | Issuer (`iss`) | comes from another realm or server |
 | Audience (`aud`) | is genuine, but was issued for another API |
+
+</details>
 
 Spring doesn't check the audience unless you set `audiences`. Without it, any token of this realm would
 open this API, also one that was meant for a different service.
@@ -199,10 +220,17 @@ npm start
 
 Open **http://localhost:4000** and click **Login with Keycloak**. There are two users:
 
+<img src="images/tables/README/open-http-localhost-4000-and-click-login-with-keyc.webp" width="700" alt="Table: The two users to log in with (demo, noaccess)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: The two users to log in with -->
 | User | Password | Role `api-user` | What the API answers |
 |---|---|---|---|
 | `demo` | `demo` | yes | **200** and the greeting |
 | `noaccess` | `noaccess` | no | **403**, although the login worked |
+
+</details>
 
 The page shows the API's answer, the PKCE values of this login, and the contents of both tokens.
 
@@ -286,15 +314,27 @@ and imports [`realm-export.json`](oauth-keycloak/keycloak/realm-export.json). Th
 container, so `docker compose down && docker compose up -d` always brings you back to the state of that
 file. An existing realm is never imported over.
 
+<img src="images/tables/README/the-keycloak-setup.webp" width="700" alt="Table: The Keycloak setup (Admin console (admin / admin), All endpoints of the realm (discovery), Public keys (JWKS))">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: The Keycloak setup -->
 | Page | Address |
 |---|---|
 | Admin console (`admin` / `admin`) | http://localhost:8080/admin |
 | All endpoints of the realm (discovery) | http://localhost:8080/realms/learning/.well-known/openid-configuration |
 | Public keys (JWKS) | http://localhost:8080/realms/learning/protocol/openid-connect/certs |
 
+</details>
+
 <a id="realm-import"></a>
 ### <span style="color:hsl(20,80%,58%)">7.1 What the realm import creates</span>
 
+<img src="images/tables/README/what-the-realm-import-creates.webp" width="860" alt="Table: What the realm import creates (Realm, Client, Allowed flows, pkce.code.challenge.method, Redirect URI, Address after logout, Mapper oauth-keycloak-audience, Role, Users)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: What the realm import creates -->
 | Item | Value | Why |
 |---|---|---|
 | Realm | `learning` | A separate area with its own users, clients and keys |
@@ -306,6 +346,8 @@ file. An existing realm is never imported over.
 | Mapper `oauth-keycloak-audience` | adds `oauth-keycloak` to `aud` | The API accepts only tokens meant for it |
 | Role | `api-user` | `/api/greeting` requires it |
 | Users | `demo` with the role, `noaccess` without | To see 200 and 403 |
+
+</details>
 
 <a id="keycloak-image-rhbk"></a>
 ### <span style="color:hsl(80,80%,50%)">7.2 Which image</span>
@@ -335,18 +377,32 @@ no `/auth/`, and the names are `KC_BOOTSTRAP_ADMIN_USERNAME` and `--import-realm
 **Endpoints of the API.** Those of the web app are in
 [`oauth-ui/README.md`](oauth-ui/README.md#endpoints).
 
+<img src="images/tables/README/reference.webp" width="700" alt="Table: Reference (GET /api/greeting, GET /actuator/health, GET /actuator/info)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Reference -->
 | Request | Needs | Answers |
 |---|---|---|
 | `GET /api/greeting` | access token with audience `oauth-keycloak` and role `api-user` | `200`, `401`, `403` |
 | `GET /actuator/health` | nothing | `200` with `"status":"UP"` |
 | `GET /actuator/info` | nothing | name, version, issuer, Git commit, Java and OS |
 
+</details>
+
 **Settings of the API**, as environment variables:
 
+<img src="images/tables/README/settings-of-the-api-as-environment-variables.webp" width="700" alt="Table: Settings of the API, as environment variables (PORT, KEYCLOAK_ISSUER_URI)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Settings of the API, as environment variables -->
 | Variable | Default | Notes |
 |---|---|---|
 | `PORT` | `8081` | If you change it, set `API_URL` for oauth-ui too |
 | `KEYCLOAK_ISSUER_URI` | `http://localhost:8080/realms/learning` | Must equal the `iss` claim character by character |
+
+</details>
 
 **Where things are:**
 
@@ -369,6 +425,11 @@ oauth-ui/                            the web app
 <a id="troubleshooting"></a>
 ## <span style="color:hsl(20,80%,58%)">9. 🩺 <a name="h-09-troubleshooting"><img src="images/icons/heading/README/09-troubleshooting.svg" height="36" align="middle" alt="Troubleshooting"></a></span>
 
+<img src="images/tables/README/troubleshooting.webp" width="688" alt="Table: Troubleshooting (Starting, Please login to the Red Hat Registry, Red Hat website: You are already authenticated as different user, Changes in realm-export.json have no effect, ./mvnw: Permission denied, Java …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Troubleshooting -->
 | What you see | Cause and fix |
 |---|---|
 | **Starting** | |
@@ -390,6 +451,8 @@ oauth-ui/                            the web app
 | 401, `The aud claim is not valid` | The audience mapper is missing. Recreate Keycloak |
 | 401, `Unable to resolve the Configuration with the provided Issuer` | The API can't reach Keycloak to fetch the keys |
 | 403 for `demo` | The role is missing. Check Users → `demo` → Role mapping, then log in again |
+
+</details>
 
 ---
 

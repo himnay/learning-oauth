@@ -68,10 +68,17 @@ curl -s http://localhost:4000/api/greeting      # {"error":"not logged in"}
 
 Sessions are kept in memory, so a restart logs everyone out. Two problems belong to this module only:
 
+<img src="images/tables/README/run-it.webp" width="700" alt="Table: Run it (node: bad option: --env-file-if-exists=.env, session expired, please log in again)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Run it -->
 | What you see | Cause and fix |
 |---|---|
 | `node: bad option: --env-file-if-exists=.env` | Node is older than 22.9 |
 | `session expired, please log in again` | The refresh token has expired too, or was refused. Log in again |
+
+</details>
 
 For everything else see [Troubleshooting](../README.md#troubleshooting) in the main README.
 
@@ -81,6 +88,11 @@ For everything else see [Troubleshooting](../README.md#troubleshooting) in the m
 The defaults work as they are. To change something, set an environment variable, or copy `.env.example` to
 `.env` and edit it. Git ignores `.env`, and both npm scripts load it.
 
+<img src="images/tables/README/configuration.webp" width="700" alt="Table: Configuration (PORT, APP_BASE_URL, KEYCLOAK_URL, KEYCLOAK_REALM, KEYCLOAK_CLIENT_ID, SESSION_SECRET, API_URL)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Configuration -->
 | Variable | Default | Notes |
 |---|---|---|
 | `PORT` | `4000` | The port to listen on |
@@ -91,6 +103,8 @@ The defaults work as they are. To change something, set an environment variable,
 | `SESSION_SECRET` | `dev-only-secret` | Signs the session cookie. Use a long random value outside your own machine |
 | `API_URL` | `http://localhost:8081` | |
 
+</details>
+
 If you change the port, Keycloak has to know the new address, because it redirects only to registered
 ones. Change `PORT` and `APP_BASE_URL` here, and `redirectUris`, `webOrigins`, `rootUrl` and
 `post.logout.redirect.uris` in `oauth-keycloak/keycloak/realm-export.json`. Then recreate Keycloak.
@@ -98,6 +112,11 @@ ones. Change `PORT` and `APP_BASE_URL` here, and `redirectUris`, `webOrigins`, `
 <a id="endpoints"></a>
 ## <span style="color:hsl(200,80%,58%)">4. 🔌 <a name="h-04-endpoints"><img src="images/icons/heading/README/04-endpoints.svg" height="36" align="middle" alt="Endpoints"></a></span>
 
+<img src="images/tables/README/endpoints.webp" width="700" alt="Table: Endpoints (GET /, GET /login, GET /callback, GET /api/me, GET /api/greeting, GET /logout)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Endpoints -->
 | Request | What it does |
 |---|---|
 | `GET /` | The page |
@@ -106,6 +125,8 @@ ones. Change `PORT` and `APP_BASE_URL` here, and `redirectUris`, `webOrigins`, `
 | `GET /api/me` | Who is logged in, the contents of the tokens, and the PKCE values |
 | `GET /api/greeting` | Calls the API. Returns `request`, `status`, `wwwAuthenticate` and `body` |
 | `GET /logout` | Logs out here and at Keycloak |
+
+</details>
 
 <a id="tests"></a>
 ## <span style="color:hsl(30,80%,55%)">5. ✅ <a name="h-05-tests"><img src="images/icons/heading/README/05-tests.svg" height="36" align="middle" alt="Tests"></a></span>
